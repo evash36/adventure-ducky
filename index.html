@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Adventure Ducky</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦆</text></svg>" />
+</head>
+<body>
+  <div id="stage">
+  <div id="game-wrap">
+    <div id="hud">
+      <div id="hud-left">
+        <span id="level-label">Level 1</span>
+      </div>
+      <div id="hud-center">
+        <span id="score-label">Score: 0</span>
+        <span id="gem-label">💎 0</span>
+      </div>
+      <div id="lives" class="hud-right">
+        <span class="heart">❤</span><span id="lives-count">∞</span>
+      </div>
+    </div>
+
+    <canvas id="game" width="800" height="400"></canvas>
+
+    <!-- Overlays -->
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <h1>🦆 Adventure Ducky</h1>
+        <p class="tagline">Waddle, jump and duck past monsters, grab gems, and warp through pipes!</p>
+        <div class="instructions">
+          <div><kbd>Space</kbd> / <kbd>&uarr;</kbd> / Click — Jump</div>
+          <div><kbd>&darr;</kbd> — Duck / Enter a pipe</div>
+          <div><kbd>P</kbd> — Pause</div>
+        </div>
+        <button id="start-btn" class="btn">Start Game</button>
+        <p class="highscore">Best Score: <span id="best-score">0</span></p>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button id="resume-btn" class="btn">Resume</button>
+      </div>
+    </div>
+
+    <div id="level-complete-overlay" class="overlay hidden">
+      <div class="panel">
+        <svg class="big-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="starGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3b0" />
+              <stop offset="55%" stop-color="#ffd23f" />
+              <stop offset="100%" stop-color="#e0a800" />
+            </linearGradient>
+          </defs>
+          <polygon points="50 5, 61 39, 98 39, 68 61, 79 95, 50 74, 21 95, 32 61, 2 39, 39 39" fill="url(#starGrad1)" stroke="#a97800" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+        <h2 id="level-complete-title">Level Complete!</h2>
+        <p id="level-complete-score">Score: 0</p>
+        <button id="next-level-btn" class="btn">Next Level</button>
+      </div>
+    </div>
+
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2 id="gameover-title">Game Over</h2>
+        <p id="gameover-score">Score: 0</p>
+        <p id="gameover-best">Best: 0</p>
+        <button id="restart-btn" class="btn">Try Again</button>
+      </div>
+    </div>
+
+    <div id="win-overlay" class="overlay hidden">
+      <div class="panel">
+        <svg class="big-star win-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="starGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3b0" />
+              <stop offset="55%" stop-color="#ffd23f" />
+              <stop offset="100%" stop-color="#e0a800" />
+            </linearGradient>
+          </defs>
+          <polygon points="50 5, 61 39, 98 39, 68 61, 79 95, 50 74, 21 95, 32 61, 2 39, 39 39" fill="url(#starGrad2)" stroke="#a97800" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+        <h2>🏆 You Win! 🏆</h2>
+        <p>Ducky made it through every level!</p>
+        <p id="win-score">Score: 0</p>
+        <button id="win-restart-btn" class="btn">Play Again</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Sits below the game frame so it never covers the playfield. -->
+  <div id="touch-controls">
+    <button id="btn-duck" class="touch-btn" aria-label="Down: duck and enter pipes">▼ Down</button>
+    <button id="btn-jump" class="touch-btn" aria-label="Up: jump">▲ Jump</button>
+  </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
